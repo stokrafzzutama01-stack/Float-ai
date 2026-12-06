@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">SystemUI Helper</string>
+    <string name="acc_desc">Membantu membaca teks di layar untuk aksesibilitas.</string>
+</resources>
