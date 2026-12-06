@@ -14,13 +14,10 @@ jobs:
           java-version: '17'
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
-      - name: Download Real Gradlew
+      - name: Build with Gradle
         run: |
-          curl -sL https://services.gradle.org/distributions/gradle-8.7-bin.zip -o gradle.zip
-          unzip -q gradle.zip
-          ./gradle-8.7/bin/gradle wrapper --gradle-version 8.7
-      - name: Build Debug APK
-        run: ./gradlew assembleDebug
+          cd $GITHUB_WORKSPACE
+          gradle assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
