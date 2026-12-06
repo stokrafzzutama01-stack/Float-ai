@@ -10,14 +10,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
+          distribution: 'zulu'
           java-version: '17'
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
       - name: Build Debug APK
         run: |
-          gradle wrapper --gradle-version 8.7
-          ./gradlew assembleDebug
+          chmod +x gradlew || echo "gradlew not found, generating..."
+          ./gradlew assembleDebug || gradle assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
